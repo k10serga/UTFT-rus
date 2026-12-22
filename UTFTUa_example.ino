@@ -1,10 +1,10 @@
 #include <UTFT.h>
 #include <memorysaver.h>
-#include <UTFTRus.h>
+#include <UTFTUa.h>
 
-UTFTRus tft(SSD1289, 52, 51, 45, 46);
-extern uint8_t SmallRusFont[];
-extern uint8_t BigRusFont[];
+UTFTUa tft(SSD1289, 52, 51, 45, 46);
+extern uint8_t SmallUaFont[];
+extern uint8_t BigUaFont[];
 extern uint8_t Isocpeur16x24[];      // ISOCPEUR: є також Isocpeur16x16, Isocpeur24x32 і жирні *Bold
 extern uint8_t Isocpeur24x32Bold[];
 
@@ -17,14 +17,14 @@ void setup()
   tft.setColor(VGA_WHITE);
   tft.setBackColor(VGA_TRANSPARENT);
 
-  tft.setFont(BigRusFont);
+  tft.setFont(BigUaFont);
   tft.print("АБВГДЕЁЖЗИЙКЛМН", 0, 0);
   tft.print("ОПРСТУФХШЩЬЫЪЭ", 0, 20);
   tft.print("ЮЯабвгдеёжзийкл", 0, 40);
   tft.print("мнопрстуфхцчшщь", 0, 60);
   tft.print("ыъэюя ҐґЄєІіЇї", 0, 80);
 
-  tft.setFont(SmallRusFont);
+  tft.setFont(SmallUaFont);
   tft.print("Їжак з'їв ґанок, а Єва — ні", 0, 100);
 
   tft.setFont(Isocpeur16x24);
@@ -34,7 +34,7 @@ void setup()
   tft.print("U=52.6 В", CENTER, 170);
 
   // Службові символи 176..198 є в усіх шрифтах: батарея, стрілки, смайли
-  tft.setFont(SmallRusFont);
+  tft.setFont(SmallUaFont);
   char sym[] = { (char)176, (char)186, (char)191, 0 };
   tft.print(sym, 0, 220);
 }

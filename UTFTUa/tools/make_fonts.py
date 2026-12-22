@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Генератор шрифтів UTFTRus.
+Генератор шрифтів UTFTUa.
 
-1. Додає українські літери (коди 199..204: Ґ ґ Є є Ї ї) у SmallRusFont і BigRusFont
-   (у BigRusFont також додаються символи 176..198, масштабовані з SmallRusFont,
+1. Додає українські літери (коди 199..204: Ґ ґ Є є Ї ї) у SmallUaFont і BigUaFont
+   (у BigUaFont також додаються символи 176..198, масштабовані з SmallUaFont,
    щоб коди символів збігалися в усіх шрифтах).
 2. Створює IsocpeurFonts.c з файлу шрифту ISOCPEUR (isocpeur.ttf, у репозиторій не входить).
 
@@ -11,7 +11,7 @@
 Потрібно: pip install pillow
 Раскладка кодів (однакова для всіх шрифтів):
   32..126  ASCII, 127 '°'
-  128..175 російські літери, яких немає в латиниці (порядок — як у utf8_rus_charmap)
+  128..175 кирилиця, якої немає в латиниці (порядок — як у utf8_cyr_charmap)
   176..198 службові символи (батарея, сигнал, стрілки, смайли, квадрати)
   199..204 Ґ ґ Є є Ї ї   (І і — латинські I i; апостроф — ')
 """
@@ -19,14 +19,14 @@ import copy, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RUS = os.path.join(HERE, '..', 'RussianFonts.c')
+SRC = os.path.join(HERE, '..', 'UkrainianFonts.c')
 CYR = "БГДЁЖЗИЙЛПУФЦЧШЩЪЫЬЭЮЯбвгдёжзийклмнптфцчшщъыьэюя"
 UKR = "ҐґЄєЇї"
 FIRST, LAST = 32, 204
 
 # ---------- читання/запис масивів ----------
 def read_src():
-    with open(RUS, encoding='cp1251', newline='') as f:
+    with open(SRC, encoding='cp1251', newline='') as f:
         return f.read()
 
 def get_font(src, name):
@@ -114,12 +114,12 @@ def patch_font(src, name, add_lines, count):
     size = len(re.findall(r'0x[0-9A-Fa-f]+', re.sub(r'//[^\n]*', '', body)))
     return src[:m.start()] + m.group(1) + str(size) + m.group(3) + body + m.group(5) + src[m.end():]
 
-def update_russian():
+def update_ukrainian():
     src = read_src()
     if 'Ґ' in src:
-        print('RussianFonts.c уже містить українські літери — пропускаю'); return
-    small = to_glyphs(get_font(src, 'SmallRusFont'))
-    big = to_glyphs(get_font(src, 'BigRusFont'))
+        print('UkrainianFonts.c уже містить українські літери — пропускаю'); return
+    small = to_glyphs(get_font(src, 'SmallUaFont'))
+    big = to_glyphs(get_font(src, 'BigUaFont'))
     assert len(small) == 198 - 32 + 1 and len(big) == 175 - 32 + 1
     names = ['Ґ 199', 'ґ 200', 'Є 201', 'є 202', 'Ї 203', 'ї 204']
     s_add = [c_line(g, n) for g, n in zip(ukrainian(small, 1), names)]
@@ -127,11 +127,11 @@ def update_russian():
     b_add = [c_line(g, 'символ %d' % c) for g, c in zip(sym, range(176, 199))]
     b_add += [c_line(g, n) for g, n in zip(ukrainian(big, 2), names)]
     cnt = LAST - FIRST + 1
-    src = patch_font(src, 'SmallRusFont', s_add, cnt)
-    src = patch_font(src, 'BigRusFont', b_add, cnt)
-    with open(RUS, 'w', encoding='cp1251', newline='') as f:
+    src = patch_font(src, 'SmallUaFont', s_add, cnt)
+    src = patch_font(src, 'BigUaFont', b_add, cnt)
+    with open(SRC, 'w', encoding='cp1251', newline='') as f:
         f.write(src)
-    print('RussianFonts.c оновлено')
+    print('UkrainianFonts.c оновлено')
 
 # ---------- ISOCPEUR ----------
 def charset():
@@ -160,15 +160,15 @@ def raster(ttf, xs, ys):
 
 def make_iso(ttf):
     src = read_src()
-    small = to_glyphs(get_font(src, 'SmallRusFont'))
+    small = to_glyphs(get_font(src, 'SmallUaFont'))
     variants = [('Isocpeur16x16', 16, 16, False), ('Isocpeur16x24', 16, 24, False), ('Isocpeur24x32', 24, 32, False),
                 ('Isocpeur16x24Bold', 16, 24, True), ('Isocpeur24x32Bold', 24, 32, True)]
     hdr = ('#if defined(__AVR__)\n\t#include <avr/pgmspace.h>\n\t#define fontdatatype uint8_t\n'
            '#elif defined(__PIC32MX__)\n\t#define PROGMEM\n\t#define fontdatatype const unsigned char\n'
            '#elif defined(__arm__)\n\t#define PROGMEM\n\t#define fontdatatype const unsigned char\n#endif\n\n'
-           '// Растрові шрифти на основі ISOCPEUR (Autodesk) для UTFT / UTFTRus.\n'
+           '// Растрові шрифти на основі ISOCPEUR (Autodesk) для UTFT / UTFTUa.\n'
            '// Згенеровано tools/make_fonts.py. Коди: 32..127 ASCII, 128..175 кирилиця,\n'
-           '// 176..198 символи (як у SmallRusFont), 199..204 Ґ ґ Є є Ї ї.\n'
+           '// 176..198 символи (як у SmallUaFont), 199..204 Ґ ґ Є є Ї ї.\n'
            '// Невикористані шрифти лінкер Arduino до прошивки не включає.\n\n')
     cs = charset(); parts = [hdr]
     for name, xs, ys, bold in variants:
@@ -190,6 +190,6 @@ def make_iso(ttf):
     print('IsocpeurFonts.c створено')
 
 if __name__ == '__main__':
-    update_russian()
+    update_ukrainian()
     if len(sys.argv) > 1: make_iso(sys.argv[1])
     else: print('Шлях до isocpeur.ttf не вказано — IsocpeurFonts.c не створюю')

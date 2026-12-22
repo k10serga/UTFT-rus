@@ -1,11 +1,11 @@
-#ifndef _UTFT_RUS_INCLUDED_
-#define _UTFT_RUS_INCLUDED_
+#ifndef _UTFT_UA_INCLUDED_
+#define _UTFT_UA_INCLUDED_
 
 #include <Arduino.h>
 #include <UTFT.h>
 
 /*
-	UTFTRus — друк тексту в UTF-8 (російська + українська) шрифтами RussianFonts.c / IsocpeurFonts.c.
+	UTFTUa — друк тексту в UTF-8 (українська та інша кирилиця) шрифтами UkrainianFonts.c / IsocpeurFonts.c.
 
 	Коди символів у шрифтах:
 	  32..126  ASCII, 127 — '°'
@@ -15,16 +15,16 @@
 	Символ, якого немає в поточному шрифті, друкується як '?'.
 */
 
-#define UTFTRUS_GHE_UP_CAP   199  // Ґ
-#define UTFTRUS_GHE_UP_SMALL 200  // ґ
-#define UTFTRUS_YE_CAP       201  // Є
-#define UTFTRUS_YE_SMALL     202  // є
-#define UTFTRUS_YI_CAP       203  // Ї
-#define UTFTRUS_YI_SMALL     204  // ї
+#define UTFTUA_GHE_UP_CAP   199  // Ґ
+#define UTFTUA_GHE_UP_SMALL 200  // ґ
+#define UTFTUA_YE_CAP       201  // Є
+#define UTFTUA_YE_SMALL     202  // є
+#define UTFTUA_YI_CAP       203  // Ї
+#define UTFTUA_YI_SMALL     204  // ї
 
-class UTFTRus : public UTFT {
+class UTFTUa : public UTFT {
 public:
-	UTFTRus(byte model, int RS, int WR, int CS, int RST, int SER=0);
+	UTFTUa(byte model, int RS, int WR, int CS, int RST, int SER=0);
 	void print(const char *st, int x, int y, int deg=0);
 	void print(String st, int x, int y, int deg=0);
 	// Кількість символів (а не байтів) у рядку UTF-8 — для вирівнювання

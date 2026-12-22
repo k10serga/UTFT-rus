@@ -1,13 +1,13 @@
 #include <Arduino.h>
 #include <UTFT.h>
-#include "UTFTRus.h"
+#include "UTFTUa.h"
 
 /**
 	Таблиця перекодування російських літер у коди шрифту.
 	Частина літер бере латинські символи, тому лінійного перетворення немає.
 	Індекс: 0..32 — А..Я (Ё на місці 6), 33..65 — а..я (ё на місці 39).
 */
-static const uint8_t utf8_rus_charmap[] PROGMEM = {
+static const uint8_t utf8_cyr_charmap[] PROGMEM = {
 'A', 128, 'B', 129, 130, 'E', 131, 132, 133, 134,	// А Б В Г Д Е Ё Ж З И
 135, 'K', 136, 'M', 'H', 'O', 137, 'P', 'C', 'T',	// Й К Л М Н О П Р С Т
 138, 139, 'X', 140, 141, 142, 143, 144, 145, 146,	// У Ф Х Ц Ч Ш Щ Ъ Ы Ь
@@ -18,7 +18,7 @@ static const uint8_t utf8_rus_charmap[] PROGMEM = {
 173, 174, 175										// э ю я
 };
 
-UTFTRus::UTFTRus(byte model, int RS, int WR, int CS, int RST, int SER)
+UTFTUa::UTFTUa(byte model, int RS, int WR, int CS, int RST, int SER)
 	: UTFT(model, RS, WR, CS, RST, SER)
 {
 }
@@ -27,19 +27,19 @@ static uint8_t mapCodepoint(uint16_t cp)
 {
 	if (cp < 0x80)	return (uint8_t)cp;
 	if (cp == 0x00B0) return 127;											// °
-	if (cp >= 0x0410 && cp <= 0x0415) return pgm_read_byte(utf8_rus_charmap + (cp - 0x0410));		// А..Е
-	if (cp == 0x0401) return pgm_read_byte(utf8_rus_charmap + 6);								// Ё
-	if (cp >= 0x0416 && cp <= 0x042F) return pgm_read_byte(utf8_rus_charmap + (cp - 0x0410 + 1));	// Ж..Я
-	if (cp >= 0x0430 && cp <= 0x0435) return pgm_read_byte(utf8_rus_charmap + (cp - 0x0430 + 33));	// а..е
-	if (cp == 0x0451) return pgm_read_byte(utf8_rus_charmap + 39);								// ё
-	if (cp >= 0x0436 && cp <= 0x044F) return pgm_read_byte(utf8_rus_charmap + (cp - 0x0430 + 34));	// ж..я
+	if (cp >= 0x0410 && cp <= 0x0415) return pgm_read_byte(utf8_cyr_charmap + (cp - 0x0410));		// А..Е
+	if (cp == 0x0401) return pgm_read_byte(utf8_cyr_charmap + 6);								// Ё
+	if (cp >= 0x0416 && cp <= 0x042F) return pgm_read_byte(utf8_cyr_charmap + (cp - 0x0410 + 1));	// Ж..Я
+	if (cp >= 0x0430 && cp <= 0x0435) return pgm_read_byte(utf8_cyr_charmap + (cp - 0x0430 + 33));	// а..е
+	if (cp == 0x0451) return pgm_read_byte(utf8_cyr_charmap + 39);								// ё
+	if (cp >= 0x0436 && cp <= 0x044F) return pgm_read_byte(utf8_cyr_charmap + (cp - 0x0430 + 34));	// ж..я
 	switch (cp) {
-		case 0x0490: return UTFTRUS_GHE_UP_CAP;		// Ґ
-		case 0x0491: return UTFTRUS_GHE_UP_SMALL;	// ґ
-		case 0x0404: return UTFTRUS_YE_CAP;			// Є
-		case 0x0454: return UTFTRUS_YE_SMALL;		// є
-		case 0x0407: return UTFTRUS_YI_CAP;			// Ї
-		case 0x0457: return UTFTRUS_YI_SMALL;		// ї
+		case 0x0490: return UTFTUA_GHE_UP_CAP;		// Ґ
+		case 0x0491: return UTFTUA_GHE_UP_SMALL;	// ґ
+		case 0x0404: return UTFTUA_YE_CAP;			// Є
+		case 0x0454: return UTFTUA_YE_SMALL;		// є
+		case 0x0407: return UTFTUA_YI_CAP;			// Ї
+		case 0x0457: return UTFTUA_YI_SMALL;		// ї
 		case 0x0406: return 'I';					// І
 		case 0x0456: return 'i';					// і
 		case 0x2019: case 0x02BC: case 0x2018: return '\'';	// апострофи
@@ -49,7 +49,7 @@ static uint8_t mapCodepoint(uint16_t cp)
 	return '?';
 }
 
-uint8_t UTFTRus::decodeChar(const char *st, uint8_t *len)
+uint8_t UTFTUa::decodeChar(const char *st, uint8_t *len)
 {
 	uint8_t b0 = (uint8_t)st[0];
 	if (b0 < 0x80) { *len = 1; return b0; }
@@ -68,7 +68,7 @@ uint8_t UTFTRus::decodeChar(const char *st, uint8_t *len)
 	return '?';
 }
 
-int UTFTRus::utf8Length(const char *st)
+int UTFTUa::utf8Length(const char *st)
 {
 	int n = 0;
 	for (const unsigned char *p = (const unsigned char *)st; *p; p++)
@@ -76,7 +76,7 @@ int UTFTRus::utf8Length(const char *st)
 	return n;
 }
 
-void UTFTRus::print(const char *st, int x, int y, int deg)
+void UTFTUa::print(const char *st, int x, int y, int deg)
 {
 	int stl = utf8Length(st);
 	long w = (orient == PORTRAIT) ? disp_x_size : disp_y_size;
@@ -99,7 +99,7 @@ void UTFTRus::print(const char *st, int x, int y, int deg)
 	}
 }
 
-void UTFTRus::print(String st, int x, int y, int deg)
+void UTFTUa::print(String st, int x, int y, int deg)
 {
 	print(st.c_str(), x, y, deg);
 }

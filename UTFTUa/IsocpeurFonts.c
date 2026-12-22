@@ -9,9 +9,9 @@
 	#define fontdatatype const unsigned char
 #endif
 
-// Растрові шрифти на основі ISOCPEUR (Autodesk) для UTFT / UTFTRus.
+// Растрові шрифти на основі ISOCPEUR (Autodesk) для UTFT / UTFTUa.
 // Згенеровано tools/make_fonts.py. Коди: 32..127 ASCII, 128..175 кирилиця,
-// 176..198 символи (як у SmallRusFont), 199..204 Ґ ґ Є є Ї ї.
+// 176..198 символи (як у SmallUaFont), 199..204 Ґ ґ Є є Ї ї.
 // Невикористані шрифти лінкер Arduino до прошивки не включає.
 
 // Isocpeur16x16 — 16x16, 173 символів, 5540 байт
