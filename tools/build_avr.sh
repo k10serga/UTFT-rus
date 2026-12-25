@@ -10,4 +10,4 @@ for f in $R/UTFT/*.cpp $R/UTFTUa/*.cpp; do avr-g++ $F -std=gnu++11 -fpermissive 
 (echo '#include <Arduino.h>'; cat ${SK:-$R/UTFTUa_example.ino}) > $O/s.cpp
 avr-g++ $F -std=gnu++11 -fpermissive -fno-exceptions -fno-threadsafe-statics -Wall -c $O/s.cpp -o $O/s.o
 avr-gcc -mmcu=atmega2560 -Os -flto -fuse-linker-plugin -Wl,--gc-sections $O/*.o -lm -o $O/a.elf
-avr-size -C --mcu=atmega2560 $O/a.elf
+avr-size $O/a.elf
