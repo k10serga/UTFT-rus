@@ -181,6 +181,7 @@ def make_iso(ttf):
                  'fontdatatype %s[%d] PROGMEM={' % (name, total), '0x%02X,0x%02X,0x%02X,0x%02X,' % (xs, ys, FIRST, cnt)]
         for c in range(FIRST, LAST + 1):
             lab = cs.get(c, 'символ %d' % c)
+            if c == 92: lab = 'зворотна риска'  # «\\» у кінці коментаря склеює рядки C і губить наступний символ
             lines.append(c_line(gl[c], '%d %s' % (c, lab if c in cs else '')))
         lines.append('};\n')
         parts.append('\n'.join(lines) + '\n')
