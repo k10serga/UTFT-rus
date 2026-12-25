@@ -165,7 +165,7 @@ def make_iso(ttf):
                 ('Isocpeur16x24Bold', 16, 24, True), ('Isocpeur24x32Bold', 24, 32, True)]
     hdr = ('#if defined(__AVR__)\n\t#include <avr/pgmspace.h>\n\t#define fontdatatype const uint8_t\n'
            '#elif defined(__PIC32MX__)\n\t#define PROGMEM\n\t#define fontdatatype const unsigned char\n'
-           '#elif defined(__arm__)\n\t#define PROGMEM\n\t#define fontdatatype const unsigned char\n#endif\n\n'
+           '#elif defined(__arm__) || defined(ESP32)\n\t#define PROGMEM\n\t#define fontdatatype const unsigned char\n#endif\n\n'
            '// Растрові шрифти на основі ISOCPEUR (Autodesk) для UTFT / UTFTUa.\n'
            '// Згенеровано tools/make_fonts.py. Коди: 32..127 ASCII, 128..175 кирилиця,\n'
            '// 176..198 символи (як у SmallUaFont), 199..204 Ґ ґ Є є Ї ї.\n'
