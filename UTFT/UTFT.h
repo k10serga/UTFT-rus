@@ -180,6 +180,9 @@
 #elif defined(__PIC32MX__)
 	#include "WProgram.h"
 	#include "hardware/pic32/HW_PIC32_defines.h"
+#elif defined(ESP32)
+	#include "Arduino.h"
+	#include "hardware/esp32/HW_ESP32_defines.h"
 #elif defined(__arm__)
 	#include "Arduino.h"
 	#include "hardware/arm/HW_ARM_defines.h"

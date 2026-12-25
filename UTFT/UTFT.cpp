@@ -76,6 +76,8 @@
   #else
     #error "Unsupported PIC32 MCU!"
   #endif  
+#elif defined(ESP32)
+	#include "hardware/esp32/HW_ESP32.h"
 #elif defined(__arm__)
 	#include "hardware/arm/HW_ARM.h"
 	#if defined(__SAM3X8E__)
@@ -220,12 +222,15 @@ void UTFT::InitLCD(byte orientation)
 	if (display_transfer_mode!=1)
 		_set_direction_registers(display_transfer_mode);
 
-	sbi(P_RST, B_RST);
-	delay(5); 
-	cbi(P_RST, B_RST);
-	delay(15);
-	sbi(P_RST, B_RST);
-	delay(15);
+	if (__p4 != NOTINUSE)
+	{
+		sbi(P_RST, B_RST);
+		delay(5); 
+		cbi(P_RST, B_RST);
+		delay(15);
+		sbi(P_RST, B_RST);
+		delay(15);
+	}
 
 	cbi(P_CS, B_CS);
 
