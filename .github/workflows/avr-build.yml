@@ -1,0 +1,17 @@
+name: Збирання для Arduino Mega
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  mega2560:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-avr avr-libc arduino-core-avr
+      - run: ./tools/build_avr.sh
