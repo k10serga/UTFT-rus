@@ -163,7 +163,7 @@ def make_iso(ttf):
     small = to_glyphs(get_font(src, 'SmallUaFont'))
     variants = [('Isocpeur16x16', 16, 16, False), ('Isocpeur16x24', 16, 24, False), ('Isocpeur24x32', 24, 32, False),
                 ('Isocpeur16x24Bold', 16, 24, True), ('Isocpeur24x32Bold', 24, 32, True)]
-    hdr = ('#if defined(__AVR__)\n\t#include <avr/pgmspace.h>\n\t#define fontdatatype uint8_t\n'
+    hdr = ('#if defined(__AVR__)\n\t#include <avr/pgmspace.h>\n\t#define fontdatatype const uint8_t\n'
            '#elif defined(__PIC32MX__)\n\t#define PROGMEM\n\t#define fontdatatype const unsigned char\n'
            '#elif defined(__arm__)\n\t#define PROGMEM\n\t#define fontdatatype const unsigned char\n#endif\n\n'
            '// Растрові шрифти на основі ISOCPEUR (Autodesk) для UTFT / UTFTUa.\n'
